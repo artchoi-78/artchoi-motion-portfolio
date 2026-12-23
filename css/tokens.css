@@ -1,0 +1,136 @@
+/* ============================================================
+   ARTCHOI-AI — Self-Hosted Fonts & Design System Tokens
+   35mm Cinema Viewfinder × Achromatic Editorial Architecture
+   ============================================================ */
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../assets/fonts/bodoni-moda-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../assets/fonts/bodoni-moda-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/barlow-condensed-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/barlow-condensed-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif KR";
+  src: url("../assets/fonts/noto-serif-kr.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("../assets/fonts/noto-sans-kr.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Light Studio (Archival Paper) */
+  --paper: #F2F1EE;
+  --paper-2: #EAE8E3;
+  --surface: #F8F7F4;
+  --surface-elev: #FFFFFF;
+  --hero-bg: #E9E7E1;
+  --header-bg: rgba(242, 241, 238, 0.84);
+  --glass: rgba(248, 247, 244, 0.72);
+
+  --text: #111113;
+  --text-2: #4A4A45;
+  --text-3: #686862;
+
+  --ink-surface: #111113;
+  --ink-surface-2: #19191D;
+  --ink-fg: #F2F1EE;
+  --ink-fg-2: #B6B5AE;
+  --footer-bg: #0E0E10;
+  --footer-fg: #F2F1EE;
+  --footer-fg-2: #A6A59F;
+
+  --line: rgba(17, 17, 19, 0.14);
+  --line-2: rgba(17, 17, 19, 0.34);
+  --line-soft: rgba(17, 17, 19, 0.07);
+  --ghost-num: rgba(17, 17, 19, 0.16);
+  --shadow-card: 0 22px 48px -28px rgba(17, 17, 19, 0.28);
+  --shadow-modal: 0 36px 90px -24px rgba(10, 10, 12, 0.55);
+
+  /* Optical tally lamp ONLY (cinema REC LED) */
+  --rec-led: #C83E32;
+
+  /* Typography */
+  --f-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --f-serif: "Bodoni Moda", "Noto Serif KR", Georgia, serif;
+  --f-serif-kr: "Noto Serif KR", "Bodoni Moda", Georgia, serif;
+  --f-cond: "Barlow Condensed", "Noto Sans KR", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Easing Curves (Cinema Physics) */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-shutter: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --header-h: 68px;
+  --container: 1320px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+[data-theme="dark"] {
+  /* Dark Studio (Silver-Halide Darkroom) */
+  --paper: #0A0A0C;
+  --paper-2: #0F0F13;
+  --surface: #131318;
+  --surface-elev: #191920;
+  --hero-bg: #08080A;
+  --header-bg: rgba(10, 10, 12, 0.82);
+  --glass: rgba(19, 19, 24, 0.72);
+
+  --text: #F2F1EE;
+  --text-2: #B9B8B2;
+  --text-3: #8F8E88;
+
+  --ink-surface: #16161C;
+  --ink-surface-2: #1E1E26;
+  --ink-fg: #F2F1EE;
+  --ink-fg-2: #A9A8A2;
+  --footer-bg: #050507;
+  --footer-fg: #F2F1EE;
+  --footer-fg-2: #9B9A94;
+
+  --line: rgba(242, 241, 238, 0.14);
+  --line-2: rgba(242, 241, 238, 0.34);
+  --line-soft: rgba(242, 241, 238, 0.06);
+  --ghost-num: rgba(242, 241, 238, 0.14);
+  --shadow-card: 0 26px 60px -28px rgba(0, 0, 0, 0.75);
+  --shadow-modal: 0 42px 110px -24px rgba(0, 0, 0, 0.88);
+}

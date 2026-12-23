@@ -1,0 +1,413 @@
+/* ============================================================
+   Cinema Motion Graphics, Shutter Reveals, 3D Tilt & Reticle
+   ============================================================ */
+
+@keyframes recBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.18; }
+}
+
+@keyframes shutterFadeOut {
+  0% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(0); }
+}
+
+@keyframes pulseLine {
+  0% { transform: scaleX(0); transform-origin: left; }
+  50% { transform: scaleX(1); transform-origin: left; }
+  51% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+/* 1. 35mm Cinema Aperture Preloader */
+.cinema-slate {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  visibility: visible;
+}
+
+.cinema-slate__blade {
+  background: #0B0B0D;
+  transition: transform 0.85s var(--ease-shutter);
+  will-change: transform;
+}
+
+.cinema-slate__blade--top {
+  border-bottom: 1px solid rgba(242, 241, 238, 0.14);
+}
+
+.cinema-slate__blade--bottom {
+  border-top: 1px solid rgba(242, 241, 238, 0.14);
+}
+
+.cinema-slate__hud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #F2F1EE;
+  font-family: var(--f-mono);
+  transition: opacity 0.35s ease, transform 0.45s var(--ease-expo);
+}
+
+.cinema-slate__title {
+  font-family: var(--f-cond);
+  font-size: clamp(22px, 3vw, 34px);
+  letter-spacing: 0.28em;
+  font-weight: 600;
+}
+
+.cinema-slate__meta {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(242, 241, 238, 0.6);
+}
+
+.cinema-slate__bar {
+  width: 140px;
+  height: 1px;
+  background: rgba(242, 241, 238, 0.18);
+  overflow: hidden;
+}
+
+.cinema-slate__bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #F2F1EE;
+  animation: pulseLine 0.7s var(--ease-expo) forwards;
+}
+
+.cinema-slate.is-opening .cinema-slate__blade--top {
+  transform: translateY(-102%);
+}
+
+.cinema-slate.is-opening .cinema-slate__blade--bottom {
+  transform: translateY(102%);
+}
+
+.cinema-slate.is-opening .cinema-slate__hud {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.cinema-slate.is-done {
+  display: none;
+}
+
+/* 2. Clip-Path Shutter Reveals & Kinetic Split Lines */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s var(--ease-expo), transform 0.9s var(--ease-expo);
+}
+
+.js .reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js .shutter-reveal {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0.15;
+  transform: translateY(18px);
+  transition:
+    clip-path 0.95s var(--ease-expo),
+    opacity 0.7s ease,
+    transform 0.95s var(--ease-expo);
+}
+
+.js .shutter-reveal.is-in {
+  clip-path: inset(0 0 0% 0);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered reveal helper via data-delay */
+.reveal[data-delay="1"], .shutter-reveal[data-delay="1"] { transition-delay: 0.08s; }
+.reveal[data-delay="2"], .shutter-reveal[data-delay="2"] { transition-delay: 0.16s; }
+.reveal[data-delay="3"], .shutter-reveal[data-delay="3"] { transition-delay: 0.24s; }
+.reveal[data-delay="4"], .shutter-reveal[data-delay="4"] { transition-delay: 0.32s; }
+
+/* Masked Line Typography Reveal */
+.kinetic-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.kinetic-line__inner {
+  display: inline-block;
+  transform: translateY(108%);
+  transition: transform 0.95s var(--ease-expo);
+}
+
+.is-in .kinetic-line__inner,
+.kinetic-ready .kinetic-line__inner {
+  transform: translateY(0);
+}
+
+/* 3. Velocity-Reactive Cinema Ribbon Marquee */
+.ribbon {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--ink-surface);
+  color: var(--ink-fg);
+  padding: 15px 0;
+  user-select: none;
+}
+
+.ribbon__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.ribbon__chunk {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ribbon__sep {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--ink-fg-2);
+  transform: rotate(45deg);
+}
+
+/* 4. 3D Perspective Tilt + Specular Light Sweep + Film Developing Hover */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.55s var(--ease-expo),
+    box-shadow 0.45s var(--ease-expo),
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    460px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.22),
+    transparent 62%
+  );
+  transition: opacity 0.35s ease;
+  z-index: 3;
+}
+
+[data-theme="dark"] .tilt-card::after {
+  background: radial-gradient(
+    460px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(242, 241, 238, 0.14),
+    transparent 62%
+  );
+}
+
+.tilt-card:hover::after {
+  opacity: 1;
+}
+
+.tilt-card:hover {
+  box-shadow: var(--shadow-card);
+  border-color: var(--line-2);
+}
+
+/* Film Developing Image Effect (Monochrome -> Warm Silver / Subtle Color) */
+.film-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+.film-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.06);
+  transform: scale(1.001);
+  transition:
+    transform 0.85s var(--ease-expo),
+    filter 0.65s var(--ease-smooth);
+}
+
+.film-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.26) 48%,
+    transparent 74%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.9s var(--ease-expo);
+}
+
+.tilt-card:hover .film-media img,
+.film-card:hover .film-media img,
+.muse-card:hover .film-media img,
+.pickle-card:hover .film-media img {
+  filter: grayscale(12%) contrast(1.03);
+  transform: scale(1.06);
+}
+
+.tilt-card:hover .film-media::before,
+.film-card:hover .film-media::before,
+.pickle-card:hover .film-media::before {
+  transform: translateX(125%);
+}
+
+/* 5. Precision Viewfinder Custom Reticle (Desktop Pointer Only) */
+.reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2500;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 0.25s ease;
+  mix-blend-mode: difference;
+}
+
+.reticle.is-active {
+  opacity: 1;
+}
+
+.reticle__ring {
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border: 1px solid #F2F1EE;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width 0.35s var(--ease-expo),
+    height 0.35s var(--ease-expo),
+    margin 0.35s var(--ease-expo),
+    border-radius 0.35s var(--ease-expo),
+    background-color 0.25s ease;
+}
+
+.reticle__cross {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #F2F1EE;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.reticle__label {
+  position: absolute;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #111113;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.2s ease, transform 0.25s var(--ease-expo);
+}
+
+.reticle.is-labeled .reticle__ring {
+  width: 72px;
+  height: 30px;
+  margin-left: -36px;
+  margin-top: -15px;
+  border-radius: 2px;
+  background: #F2F1EE;
+}
+
+.reticle.is-labeled .reticle__cross {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.reticle.is-labeled .reticle__label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 6. Reduced Motion (System Preference OR User Toggle) */
+[data-motion="reduced"] .cinema-slate,
+[data-motion="reduced"] .reticle {
+  display: none !important;
+}
+
+[data-motion="reduced"] .reveal,
+[data-motion="reduced"] .shutter-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  transition: none !important;
+}
+
+[data-motion="reduced"] .kinetic-line__inner {
+  transform: none !important;
+  transition: none !important;
+}
+
+[data-motion="reduced"] .tilt-card {
+  transform: none !important;
+}
+
+[data-motion="reduced"] .film-media::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cinema-slate,
+  .reticle {
+    display: none !important;
+  }
+  .reveal,
+  .shutter-reveal,
+  .kinetic-line__inner {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  .header-scene__dot {
+    animation: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .reticle {
+    display: none !important;
+  }
+}
