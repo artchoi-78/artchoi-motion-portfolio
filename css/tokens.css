@@ -1,6 +1,5 @@
 /* ============================================================
-   ARTCHOI-AI — Self-Hosted Fonts & Design System Tokens
-   35mm Cinema Viewfinder × Achromatic Editorial Architecture
+   ARTCHOI-AI v2.0 — Cinema Noir × Tungsten 3D Design Tokens
    ============================================================ */
 
 @font-face {
@@ -53,84 +52,85 @@
   font-display: swap;
 }
 
-:root {
-  /* Light Studio (Archival Paper) */
-  --paper: #F2F1EE;
-  --paper-2: #EAE8E3;
-  --surface: #F8F7F4;
-  --surface-elev: #FFFFFF;
-  --hero-bg: #E9E7E1;
-  --header-bg: rgba(242, 241, 238, 0.84);
-  --glass: rgba(248, 247, 244, 0.72);
+:root,
+[data-theme="dark"] {
+  /* Cinema Noir Studio (Default) */
+  --bg: #070709;
+  --bg-2: rgba(12, 12, 16, 0.76);
+  --surface: rgba(16, 16, 22, 0.78);
+  --surface-solid: #111116;
+  --surface-elev: rgba(24, 24, 32, 0.88);
+  --header-bg: rgba(7, 7, 9, 0.74);
+  --glass: rgba(14, 14, 20, 0.68);
 
-  --text: #111113;
-  --text-2: #4A4A45;
-  --text-3: #686862;
+  --text: #F4F0E8;
+  --text-2: #B9B4A9;
+  --text-3: #837F76;
 
-  --ink-surface: #111113;
-  --ink-surface-2: #19191D;
-  --ink-fg: #F2F1EE;
-  --ink-fg-2: #B6B5AE;
-  --footer-bg: #0E0E10;
-  --footer-fg: #F2F1EE;
-  --footer-fg-2: #A6A59F;
+  /* Warm Tungsten Cinema Practical Accent */
+  --accent: #DDA85B;
+  --accent-soft: rgba(221, 168, 91, 0.16);
+  --accent-strong: #F0C47F;
+  --accent-ink: #0B0A08;
 
-  --line: rgba(17, 17, 19, 0.14);
-  --line-2: rgba(17, 17, 19, 0.34);
-  --line-soft: rgba(17, 17, 19, 0.07);
-  --ghost-num: rgba(17, 17, 19, 0.16);
-  --shadow-card: 0 22px 48px -28px rgba(17, 17, 19, 0.28);
-  --shadow-modal: 0 36px 90px -24px rgba(10, 10, 12, 0.55);
+  /* 35mm Optical Tally Lamp */
+  --rec-led: #E04438;
 
-  /* Optical tally lamp ONLY (cinema REC LED) */
-  --rec-led: #C83E32;
+  --ink-surface: #0D0D12;
+  --ink-fg: #F4F0E8;
+  --ink-fg-2: #ABA69C;
 
-  /* Typography */
+  --line: rgba(244, 240, 232, 0.12);
+  --line-2: rgba(244, 240, 232, 0.28);
+  --line-soft: rgba(244, 240, 232, 0.06);
+  --ghost-num: rgba(244, 240, 232, 0.14);
+
+  --shadow-card: 0 32px 72px -28px rgba(0, 0, 0, 0.85);
+  --shadow-modal: 0 48px 120px -24px rgba(0, 0, 0, 0.94);
+
   --f-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   --f-serif: "Bodoni Moda", "Noto Serif KR", Georgia, serif;
   --f-serif-kr: "Noto Serif KR", "Bodoni Moda", Georgia, serif;
   --f-cond: "Barlow Condensed", "Noto Sans KR", sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Easing Curves (Cinema Physics) */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-shutter: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Layout */
   --header-h: 68px;
-  --container: 1320px;
-  --gutter: clamp(20px, 4vw, 56px);
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --container: 1360px;
+  --gutter: clamp(18px, 4vw, 56px);
 }
 
-[data-theme="dark"] {
-  /* Dark Studio (Silver-Halide Darkroom) */
-  --paper: #0A0A0C;
-  --paper-2: #0F0F13;
-  --surface: #131318;
-  --surface-elev: #191920;
-  --hero-bg: #08080A;
-  --header-bg: rgba(10, 10, 12, 0.82);
-  --glass: rgba(19, 19, 24, 0.72);
+[data-theme="light"] {
+  /* Archival Silver-Gelatin Gallery (Optional Toggle) */
+  --bg: #EFEDE7;
+  --bg-2: rgba(232, 229, 221, 0.82);
+  --surface: rgba(249, 248, 244, 0.84);
+  --surface-solid: #F8F7F3;
+  --surface-elev: rgba(255, 255, 255, 0.94);
+  --header-bg: rgba(239, 237, 231, 0.82);
+  --glass: rgba(248, 247, 243, 0.78);
 
-  --text: #F2F1EE;
-  --text-2: #B9B8B2;
-  --text-3: #8F8E88;
+  --text: #121215;
+  --text-2: #4A4944;
+  --text-3: #6D6B64;
 
-  --ink-surface: #16161C;
-  --ink-surface-2: #1E1E26;
-  --ink-fg: #F2F1EE;
-  --ink-fg-2: #A9A8A2;
-  --footer-bg: #050507;
-  --footer-fg: #F2F1EE;
-  --footer-fg-2: #9B9A94;
+  --accent: #9E6A23;
+  --accent-soft: rgba(158, 106, 35, 0.12);
+  --accent-strong: #7F5216;
+  --accent-ink: #FAF8F4;
 
-  --line: rgba(242, 241, 238, 0.14);
-  --line-2: rgba(242, 241, 238, 0.34);
-  --line-soft: rgba(242, 241, 238, 0.06);
-  --ghost-num: rgba(242, 241, 238, 0.14);
-  --shadow-card: 0 26px 60px -28px rgba(0, 0, 0, 0.75);
-  --shadow-modal: 0 42px 110px -24px rgba(0, 0, 0, 0.88);
+  --ink-surface: #121216;
+  --ink-fg: #F4F0E8;
+  --ink-fg-2: #B6B1A6;
+
+  --line: rgba(18, 18, 21, 0.13);
+  --line-2: rgba(18, 18, 21, 0.30);
+  --line-soft: rgba(18, 18, 21, 0.07);
+  --ghost-num: rgba(18, 18, 21, 0.14);
+
+  --shadow-card: 0 28px 60px -30px rgba(18, 18, 21, 0.25);
+  --shadow-modal: 0 40px 100px -24px rgba(10, 10, 14, 0.45);
 }

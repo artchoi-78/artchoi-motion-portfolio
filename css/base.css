@@ -1,5 +1,5 @@
 /* ============================================================
-   Base, Layout, Header, Live HUD & Footer
+   ARTCHOI-AI v2.0 — Global Stage, Layout, HUD Header & Footer
    ============================================================ */
 
 *, *::before, *::after {
@@ -8,7 +8,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--text);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
@@ -18,31 +18,50 @@ html {
 body {
   margin: 0;
   font-family: var(--f-sans);
-  background: var(--paper);
+  background: var(--bg);
   color: var(--text);
   line-height: 1.65;
   overflow-x: hidden;
-  transition: background-color 0.45s var(--ease-smooth), color 0.45s var(--ease-smooth);
-}
-
-/* Subtle archival paper & film-stock surface grain */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 900;
-  opacity: 0.032;
-  background-image: radial-gradient(rgba(128, 128, 128, 0.75) 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
-}
-
-[data-theme="dark"] body::before {
-  opacity: 0.045;
+  transition: background-color 0.5s var(--ease-smooth), color 0.5s var(--ease-smooth);
 }
 
 body.modal-open {
   overflow: hidden;
+}
+
+/* Persistent Full-Viewport 3D WebGL2 Cinema Canvas */
+.stage-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* Soft cinema vignette + film stock tactile overlay */
+.stage-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 42%, transparent 25%, rgba(4, 4, 6, 0.58) 100%);
+  transition: opacity 0.5s ease;
+}
+
+[data-theme="light"] .stage-vignette {
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 42%, transparent 32%, rgba(220, 216, 206, 0.42) 100%);
+}
+
+/* Foreground content layer sits cleanly above persistent 3D stage */
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 10;
 }
 
 img {
@@ -69,22 +88,22 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Skip Link */
+/* Accessibility Helpers */
 .skip-link {
   position: fixed;
   top: -100px;
   left: 16px;
-  z-index: 2000;
+  z-index: 3000;
   padding: 10px 16px;
-  background: var(--text);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--f-mono);
   font-size: 12px;
-  letter-spacing: 0.08em;
+  font-weight: 600;
   transition: top 0.2s ease;
 }
 .skip-link:focus {
@@ -103,7 +122,7 @@ button {
   border: 0;
 }
 
-/* Container & Section Rhythm */
+/* Container & Glass-Stage Sections */
 .wrap {
   width: 100%;
   max-width: var(--container);
@@ -113,23 +132,33 @@ button {
 
 .section {
   position: relative;
-  padding-block: clamp(72px, 9vw, 132px);
+  padding-block: clamp(80px, 10vw, 148px);
   border-bottom: 1px solid var(--line);
-  scroll-margin-top: calc(var(--header-h) + 12px);
+  scroll-margin-top: calc(var(--header-h) + 10px);
 }
 
-.section--alt {
-  background: var(--paper-2);
+.section--glass {
+  background: var(--bg-2);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
-/* Section Header Layout */
+.section--clear {
+  background: linear-gradient(180deg, rgba(7, 7, 9, 0.35) 0%, rgba(7, 7, 9, 0.65) 100%);
+}
+
+[data-theme="light"] .section--clear {
+  background: linear-gradient(180deg, rgba(239, 237, 231, 0.42) 0%, rgba(239, 237, 231, 0.74) 100%);
+}
+
+/* Section Headers */
 .sec-head {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px 36px;
+  gap: 20px 36px;
   align-items: end;
-  margin-bottom: clamp(36px, 5vw, 60px);
+  margin-bottom: clamp(36px, 5vw, 64px);
 }
 
 .sec-eyebrow {
@@ -138,44 +167,42 @@ button {
   gap: 12px;
   font-family: var(--f-mono);
   font-size: 11px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--text-3);
-  margin-bottom: 16px;
+  color: var(--accent);
+  margin: 0 0 16px;
 }
 
 .sec-eyebrow::before {
   content: "";
-  width: 28px;
+  width: 30px;
   height: 1px;
-  background: var(--line-2);
+  background: var(--accent);
 }
 
 .sec-title {
   margin: 0;
   font-family: var(--f-serif-kr);
   font-weight: 500;
-  font-size: clamp(28px, 3.6vw, 48px);
-  line-height: 1.2;
+  font-size: clamp(30px, 4.2vw, 56px);
+  line-height: 1.16;
   letter-spacing: -0.025em;
   color: var(--text);
 }
 
 .sec-sub {
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   max-width: 62ch;
-  font-size: 15px;
-  line-height: 1.75;
+  font-size: 15.5px;
+  line-height: 1.78;
   color: var(--text-2);
 }
 
-/* Oversized Outlined Cinema Numeral */
 .sec-ghost-num {
   font-family: var(--f-serif);
   font-style: italic;
-  font-weight: 400;
-  font-size: clamp(68px, 9vw, 136px);
-  line-height: 0.82;
+  font-size: clamp(74px, 10vw, 152px);
+  line-height: 0.8;
   letter-spacing: -0.04em;
   color: transparent;
   -webkit-text-stroke: 1px var(--ghost-num);
@@ -184,14 +211,14 @@ button {
   will-change: transform;
 }
 
-/* Top 35mm Filmstrip Scroll Scrubber */
+/* Top Filmstrip Progress Bar */
 .reel-progress {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   height: 3px;
-  z-index: 1050;
+  z-index: 1200;
   background: var(--line-soft);
   pointer-events: none;
 }
@@ -199,7 +226,7 @@ button {
 .reel-progress__bar {
   height: 100%;
   width: 100%;
-  background: var(--text);
+  background: linear-gradient(90deg, var(--text), var(--accent));
   transform-origin: left center;
   transform: scaleX(0);
   will-change: transform;
@@ -212,10 +239,9 @@ button {
   z-index: 1000;
   height: var(--header-h);
   background: var(--header-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--line);
-  transition: background-color 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth);
 }
 
 .header-inner {
@@ -223,7 +249,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
 }
 
 .brand {
@@ -236,8 +262,8 @@ button {
 .brand__name {
   font-family: var(--f-cond);
   font-weight: 600;
-  font-size: 20px;
-  letter-spacing: 0.14em;
+  font-size: 21px;
+  letter-spacing: 0.16em;
   line-height: 1;
 }
 
@@ -245,38 +271,43 @@ button {
   font-family: var(--f-mono);
   font-size: 9px;
   letter-spacing: 0.2em;
-  color: var(--text-3);
+  color: var(--accent);
 }
 
-/* Live Scene Pill inside Header (Desktop) */
-.header-scene {
+.header-telemetry {
   display: none;
   align-items: center;
-  gap: 8px;
-  padding: 5px 10px;
+  gap: 10px;
+  padding: 6px 12px;
   border: 1px solid var(--line);
+  background: var(--glass);
   font-family: var(--f-mono);
   font-size: 10px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.13em;
   color: var(--text-3);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
-.header-scene__dot {
+.header-telemetry__dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--rec-led);
-  animation: recBlink 1.8s steps(2, start) infinite;
+  animation: recBlink 1.5s steps(2, start) infinite;
 }
 
-.header-scene__label {
-  color: var(--text);
+.header-telemetry__accent {
+  color: var(--accent);
   font-weight: 600;
 }
 
-@media (min-width: 1180px) {
-  .header-scene {
+.header-telemetry__bright {
+  color: var(--text);
+}
+
+@media (min-width: 1200px) {
+  .header-telemetry {
     display: inline-flex;
   }
 }
@@ -284,13 +315,13 @@ button {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .nav-link {
   position: relative;
   font-size: 13px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   color: var(--text-2);
   padding: 6px 0;
   transition: color 0.25s ease;
@@ -303,7 +334,7 @@ button {
   right: 0;
   bottom: 0;
   height: 1px;
-  background: var(--text);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: right center;
   transition: transform 0.35s var(--ease-expo);
@@ -323,7 +354,7 @@ button {
 .header-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -339,13 +370,13 @@ button {
   font-size: 10px;
   letter-spacing: 0.12em;
   color: var(--text);
-  background: transparent;
+  background: var(--glass);
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .hud-toggle:hover {
-  background: var(--text);
-  color: var(--paper);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .hud-toggle__pill {
@@ -373,25 +404,42 @@ button {
   transform: translateX(8px);
 }
 
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 18px;
+  gap: 9px;
+  height: 44px;
+  padding: 0 22px;
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   border: 1px solid var(--text);
-  border-radius: var(--radius-sm);
-  transition: transform 0.28s var(--ease-expo), background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+  border-radius: 2px;
+  transition:
+    transform 0.3s var(--ease-expo),
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
   white-space: nowrap;
+}
+
+.btn--accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.btn--accent:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
 }
 
 .btn--solid {
   background: var(--text);
-  color: var(--paper);
+  color: var(--bg);
 }
 
 .btn--solid:hover {
@@ -400,33 +448,33 @@ button {
 }
 
 .btn--ghost {
-  background: transparent;
+  background: var(--glass);
   color: var(--text);
   border-color: var(--line-2);
+  backdrop-filter: blur(10px);
 }
 
 .btn--ghost:hover {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--paper);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .btn--sm {
-  height: 34px;
+  height: 35px;
   padding: 0 14px;
   font-size: 12px;
 }
 
 .btn__arrow {
   display: inline-block;
-  transition: transform 0.3s var(--ease-expo);
+  transition: transform 0.32s var(--ease-expo);
 }
 
 .btn:hover .btn__arrow {
-  transform: translateX(4px);
+  transform: translateX(5px);
 }
 
-/* Mobile Menu Trigger & Drawer */
+/* Mobile Menu */
 .menu-btn {
   display: none;
   width: 38px;
@@ -442,7 +490,7 @@ button {
   width: 16px;
   height: 1.5px;
   background: var(--text);
-  transition: transform 0.28s var(--ease-expo), opacity 0.2s ease;
+  transition: transform 0.28s var(--ease-expo);
 }
 
 .menu-btn[aria-expanded="true"] span:first-child {
@@ -455,8 +503,8 @@ button {
 .mobile-drawer {
   position: fixed;
   inset: var(--header-h) 0 0 0;
-  z-index: 980;
-  background: var(--paper);
+  z-index: 990;
+  background: var(--surface-solid);
   padding: 28px var(--gutter) 40px;
   display: flex;
   flex-direction: column;
@@ -464,7 +512,7 @@ button {
   transform: translateY(-100%);
   opacity: 0;
   visibility: hidden;
-  transition: transform 0.45s var(--ease-expo), opacity 0.35s ease, visibility 0.35s ease;
+  transition: transform 0.48s var(--ease-expo), opacity 0.35s ease, visibility 0.35s ease;
   border-top: 1px solid var(--line);
 }
 
@@ -483,19 +531,19 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: 16px 0;
+  padding: 15px 0;
   border-bottom: 1px solid var(--line);
   font-family: var(--f-serif-kr);
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .mobile-drawer__num {
   font-family: var(--f-mono);
   font-size: 11px;
-  color: var(--text-3);
+  color: var(--accent);
 }
 
-/* Side Filmstrip Telemetry Rail (Wide Desktop) */
+/* Side 35mm Scene Rail */
 .film-rail {
   position: fixed;
   right: 16px;
@@ -504,9 +552,8 @@ button {
   z-index: 800;
   display: none;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-end;
   gap: 10px;
-  pointer-events: auto;
 }
 
 @media (min-width: 1420px) {
@@ -516,17 +563,16 @@ button {
 }
 
 .film-rail__dot {
-  width: 24px;
+  width: 28px;
   height: 18px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
   position: relative;
 }
 
 .film-rail__pip {
-  width: 6px;
+  width: 7px;
   height: 2px;
   background: var(--line-2);
   transition: width 0.35s var(--ease-expo), background-color 0.25s ease;
@@ -534,19 +580,20 @@ button {
 
 .film-rail__dot.is-active .film-rail__pip,
 .film-rail__dot:hover .film-rail__pip {
-  width: 16px;
-  background: var(--text);
+  width: 20px;
+  background: var(--accent);
 }
 
 .film-rail__tip {
   position: absolute;
-  right: 28px;
-  padding: 3px 7px;
-  background: var(--ink-surface);
-  color: var(--ink-fg);
+  right: 32px;
+  padding: 4px 8px;
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--line-2);
   font-family: var(--f-mono);
   font-size: 9px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   white-space: nowrap;
   opacity: 0;
   transform: translateX(6px);
@@ -561,9 +608,10 @@ button {
 
 /* Footer */
 .site-footer {
-  background: var(--footer-bg);
-  color: var(--footer-fg);
-  padding: 68px 0 36px;
+  background: #050507;
+  color: #F4F0E8;
+  padding: 72px 0 38px;
+  border-top: 1px solid rgba(244, 240, 232, 0.12);
 }
 
 .footer-grid {
@@ -571,29 +619,28 @@ button {
   grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
   gap: 40px;
   padding-bottom: 48px;
-  border-bottom: 1px solid rgba(242, 241, 238, 0.12);
+  border-bottom: 1px solid rgba(244, 240, 232, 0.12);
 }
 
 .footer-brand {
   font-family: var(--f-cond);
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   margin-bottom: 12px;
 }
 
 .footer-copy {
   margin: 0 0 10px;
   font-size: 14px;
-  color: var(--footer-fg-2);
-  line-height: 1.7;
+  color: #B4AFA4;
 }
 
 .footer-tag {
   font-family: var(--f-mono);
   font-size: 10px;
-  letter-spacing: 0.16em;
-  color: rgba(242, 241, 238, 0.54);
+  letter-spacing: 0.18em;
+  color: #DDA85B;
 }
 
 .footer-col h3 {
@@ -601,7 +648,7 @@ button {
   font-family: var(--f-mono);
   font-size: 11px;
   letter-spacing: 0.18em;
-  color: rgba(242, 241, 238, 0.56);
+  color: rgba(244, 240, 232, 0.54);
   font-weight: 500;
 }
 
@@ -617,7 +664,7 @@ button {
 .footer-list a,
 .footer-list button {
   font-size: 13px;
-  color: var(--footer-fg-2);
+  color: #B4AFA4;
   text-align: left;
   transition: color 0.2s ease, transform 0.25s var(--ease-expo);
   display: inline-block;
@@ -625,7 +672,7 @@ button {
 
 .footer-list a:hover,
 .footer-list button:hover {
-  color: var(--footer-fg);
+  color: #DDA85B;
   transform: translateX(4px);
 }
 
@@ -639,32 +686,33 @@ button {
   font-family: var(--f-mono);
   font-size: 11px;
   letter-spacing: 0.1em;
-  color: rgba(242, 241, 238, 0.56);
+  color: rgba(244, 240, 232, 0.54);
 }
 
 .footer-top-link {
-  padding: 6px 12px;
-  border: 1px solid rgba(242, 241, 238, 0.22);
-  color: var(--footer-fg);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  padding: 7px 14px;
+  border: 1px solid rgba(244, 240, 232, 0.24);
+  color: #F4F0E8;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .footer-top-link:hover {
-  background: var(--footer-fg);
-  color: var(--footer-bg);
+  background: #DDA85B;
+  border-color: #DDA85B;
+  color: #0B0A08;
 }
 
-/* Toast Notification */
+/* Toast */
 .toast {
   position: fixed;
   left: 50%;
   bottom: 24px;
-  transform: translate(-50%, 120%);
-  z-index: 2100;
-  padding: 12px 20px;
-  background: var(--ink-surface);
-  color: var(--ink-fg);
-  border: 1px solid rgba(242, 241, 238, 0.2);
+  transform: translate(-50%, 140%);
+  z-index: 2500;
+  padding: 12px 22px;
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--accent);
   font-family: var(--f-mono);
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -679,7 +727,7 @@ button {
   opacity: 1;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 980px) {
   .main-nav,
   .header-cta {
     display: none;
@@ -694,7 +742,7 @@ button {
     position: absolute;
     top: -12px;
     right: 0;
-    font-size: 72px;
+    font-size: 74px;
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr;

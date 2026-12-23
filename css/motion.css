@@ -1,88 +1,130 @@
 /* ============================================================
-   Cinema Motion Graphics, Shutter Reveals, 3D Tilt & Reticle
+   ARTCHOI-AI v2.0 — Bold Cinema Motion Graphics Stylesheet
+   - 35mm Film Leader Countdown (3 · 2 · 1) & Anamorphic Iris
+   - Scroll-Scrubbed Word Illumination & Split Kinetic Hero
+   - 3D Perspective Tilt + Tungsten Specular Sweep
+   - Floating Hover Preview Frame & Cinema Reticle
    ============================================================ */
 
 @keyframes recBlink {
   0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0.18; }
+  50%, 100% { opacity: 0.2; }
 }
 
-@keyframes shutterFadeOut {
-  0% { opacity: 1; transform: scaleY(1); }
-  100% { opacity: 0; transform: scaleY(0); }
+@keyframes leaderSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-@keyframes pulseLine {
-  0% { transform: scaleX(0); transform-origin: left; }
-  50% { transform: scaleX(1); transform-origin: left; }
-  51% { transform: scaleX(1); transform-origin: right; }
-  100% { transform: scaleX(0); transform-origin: right; }
+@keyframes sprocketScroll {
+  0% { background-position-y: 0; }
+  100% { background-position-y: 36px; }
 }
 
-/* 1. 35mm Cinema Aperture Preloader */
+@keyframes clapperSnap {
+  0% { transform: rotate(-16deg); }
+  55% { transform: rotate(0deg); }
+  75% { transform: rotate(-3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* 1. 35mm Film Leader Countdown Preloader */
 .cinema-slate {
   position: fixed;
   inset: 0;
-  z-index: 3000;
-  pointer-events: none;
+  z-index: 3500;
   display: grid;
   grid-template-rows: 1fr 1fr;
-  visibility: visible;
+  cursor: pointer;
 }
 
 .cinema-slate__blade {
-  background: #0B0B0D;
-  transition: transform 0.85s var(--ease-shutter);
+  background: #060608;
+  transition: transform 0.9s var(--ease-shutter);
   will-change: transform;
 }
 
 .cinema-slate__blade--top {
-  border-bottom: 1px solid rgba(242, 241, 238, 0.14);
+  border-bottom: 1px solid rgba(221, 168, 91, 0.35);
 }
 
 .cinema-slate__blade--bottom {
-  border-top: 1px solid rgba(242, 241, 238, 0.14);
+  border-top: 1px solid rgba(221, 168, 91, 0.35);
 }
 
-.cinema-slate__hud {
+.cinema-slate__center {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  color: #F2F1EE;
-  font-family: var(--f-mono);
-  transition: opacity 0.35s ease, transform 0.45s var(--ease-expo);
+  gap: 18px;
+  color: #F4F0E8;
+  transition: opacity 0.32s ease, transform 0.45s var(--ease-expo);
 }
 
-.cinema-slate__title {
+.leader-dial {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 240, 232, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.leader-dial::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 1px dashed rgba(221, 168, 91, 0.45);
+}
+
+.leader-dial__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(221, 168, 91, 0.42) 0deg, transparent 78deg);
+  animation: leaderSpin 0.55s linear infinite;
+}
+
+.leader-dial__cross-h,
+.leader-dial__cross-v {
+  position: absolute;
+  background: rgba(244, 240, 232, 0.22);
+}
+.leader-dial__cross-h { width: 156px; height: 1px; }
+.leader-dial__cross-v { height: 156px; width: 1px; }
+
+.leader-dial__num {
+  position: relative;
+  z-index: 2;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 56px;
+  line-height: 1;
+  color: #F4F0E8;
+}
+
+.cinema-slate__brand {
   font-family: var(--f-cond);
-  font-size: clamp(22px, 3vw, 34px);
-  letter-spacing: 0.28em;
-  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.34em;
+  color: #DDA85B;
 }
 
-.cinema-slate__meta {
-  font-size: 11px;
+.cinema-slate__skip {
+  font-family: var(--f-mono);
+  font-size: 10px;
   letter-spacing: 0.22em;
-  color: rgba(242, 241, 238, 0.6);
+  color: rgba(244, 240, 232, 0.5);
 }
 
-.cinema-slate__bar {
-  width: 140px;
-  height: 1px;
-  background: rgba(242, 241, 238, 0.18);
-  overflow: hidden;
-}
-
-.cinema-slate__bar span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #F2F1EE;
-  animation: pulseLine 0.7s var(--ease-expo) forwards;
+.cinema-slate.is-opening {
+  pointer-events: none;
 }
 
 .cinema-slate.is-opening .cinema-slate__blade--top {
@@ -93,76 +135,74 @@
   transform: translateY(102%);
 }
 
-.cinema-slate.is-opening .cinema-slate__hud {
+.cinema-slate.is-opening .cinema-slate__center {
   opacity: 0;
-  transform: scale(0.96);
+  transform: scale(1.12);
 }
 
 .cinema-slate.is-done {
   display: none;
 }
 
-/* 2. Clip-Path Shutter Reveals & Kinetic Split Lines */
+/* 2. Dramatic Shutter & 3D Rise Reveals */
 .js .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.85s var(--ease-expo), transform 0.9s var(--ease-expo);
+  transform: translate3d(0, 36px, 0) scale(0.985);
+  transition: opacity 0.85s var(--ease-expo), transform 0.95s var(--ease-expo);
 }
 
 .js .reveal.is-in {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .js .shutter-reveal {
   clip-path: inset(0 0 100% 0);
-  opacity: 0.15;
-  transform: translateY(18px);
+  opacity: 0.1;
+  transform: translate3d(0, 24px, 0);
   transition:
     clip-path 0.95s var(--ease-expo),
-    opacity 0.7s ease,
+    opacity 0.65s ease,
     transform 0.95s var(--ease-expo);
 }
 
 .js .shutter-reveal.is-in {
   clip-path: inset(0 0 0% 0);
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
-/* Staggered reveal helper via data-delay */
 .reveal[data-delay="1"], .shutter-reveal[data-delay="1"] { transition-delay: 0.08s; }
 .reveal[data-delay="2"], .shutter-reveal[data-delay="2"] { transition-delay: 0.16s; }
 .reveal[data-delay="3"], .shutter-reveal[data-delay="3"] { transition-delay: 0.24s; }
-.reveal[data-delay="4"], .shutter-reveal[data-delay="4"] { transition-delay: 0.32s; }
 
-/* Masked Line Typography Reveal */
-.kinetic-line {
+/* 3. Scroll-Scrubbed Kinetic Statement Words */
+.scrub-word {
   display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
+  margin-right: 0.26em;
+  opacity: 0.22;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.45s var(--ease-expo), color 0.35s ease;
 }
 
-.kinetic-line__inner {
-  display: inline-block;
-  transform: translateY(108%);
-  transition: transform 0.95s var(--ease-expo);
-}
-
-.is-in .kinetic-line__inner,
-.kinetic-ready .kinetic-line__inner {
+.scrub-word.is-lit {
+  opacity: 1;
   transform: translateY(0);
 }
 
-/* 3. Velocity-Reactive Cinema Ribbon Marquee */
+.scrub-word--em.is-lit {
+  color: var(--accent);
+}
+
+/* 4. Velocity-Reactive Dual-Track Cinema Marquee */
 .ribbon {
   position: relative;
   overflow: hidden;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: var(--ink-surface);
-  color: var(--ink-fg);
-  padding: 15px 0;
+  background: var(--surface-solid);
+  color: var(--text);
+  padding: 18px 0;
   user-select: none;
 }
 
@@ -175,28 +215,32 @@
 .ribbon__chunk {
   display: inline-flex;
   align-items: center;
-  gap: 28px;
-  padding-right: 28px;
-  font-family: var(--f-mono);
-  font-size: 11px;
+  gap: 30px;
+  padding-right: 30px;
+  font-family: var(--f-cond);
+  font-size: 18px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
+.ribbon__accent {
+  color: var(--accent);
+}
+
 .ribbon__sep {
   display: inline-block;
-  width: 5px;
-  height: 5px;
-  border: 1px solid var(--ink-fg-2);
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--accent);
   transform: rotate(45deg);
 }
 
-/* 4. 3D Perspective Tilt + Specular Light Sweep + Film Developing Hover */
+/* 5. 3D Perspective Tilt + Tungsten Specular Glare + Developing Media */
 .tilt-card {
   position: relative;
   transform-style: preserve-3d;
-  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition:
     transform 0.55s var(--ease-expo),
     box-shadow 0.45s var(--ease-expo),
@@ -211,20 +255,12 @@
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    460px circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(255, 255, 255, 0.22),
+    420px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(221, 168, 91, 0.22),
     transparent 62%
   );
   transition: opacity 0.35s ease;
-  z-index: 3;
-}
-
-[data-theme="dark"] .tilt-card::after {
-  background: radial-gradient(
-    460px circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(242, 241, 238, 0.14),
-    transparent 62%
-  );
+  z-index: 4;
 }
 
 .tilt-card:hover::after {
@@ -233,24 +269,23 @@
 
 .tilt-card:hover {
   box-shadow: var(--shadow-card);
-  border-color: var(--line-2);
+  border-color: var(--accent);
 }
 
-/* Film Developing Image Effect (Monochrome -> Warm Silver / Subtle Color) */
 .film-media {
   position: relative;
   overflow: hidden;
-  background: var(--paper-2);
+  background: #0B0B0F;
 }
 
 .film-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.06);
-  transform: scale(1.001);
+  filter: grayscale(88%) contrast(1.08) brightness(0.92);
+  transform: scale(1.01);
   transition:
-    transform 0.85s var(--ease-expo),
+    transform 0.9s var(--ease-expo),
     filter 0.65s var(--ease-smooth);
 }
 
@@ -261,40 +296,82 @@
   z-index: 2;
   pointer-events: none;
   background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.26) 48%,
-    transparent 74%
+    112deg,
+    transparent 18%,
+    rgba(240, 196, 127, 0.34) 48%,
+    transparent 76%
   );
-  transform: translateX(-125%);
+  transform: translateX(-130%);
   transition: transform 0.9s var(--ease-expo);
 }
 
 .tilt-card:hover .film-media img,
 .film-card:hover .film-media img,
 .muse-card:hover .film-media img,
-.pickle-card:hover .film-media img {
-  filter: grayscale(12%) contrast(1.03);
+.pickle-card:hover .film-media img,
+.reel-card.is-center .film-media img {
+  filter: grayscale(0%) contrast(1.04) brightness(1.02);
   transform: scale(1.06);
 }
 
 .tilt-card:hover .film-media::before,
 .film-card:hover .film-media::before,
 .pickle-card:hover .film-media::before {
-  transform: translateX(125%);
+  transform: translateX(130%);
 }
 
-/* 5. Precision Viewfinder Custom Reticle (Desktop Pointer Only) */
+/* 6. Floating Cursor-Tracked 3D Preview (Director's List View) */
+.hover-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  aspect-ratio: 16 / 10;
+  z-index: 1500;
+  pointer-events: none;
+  opacity: 0;
+  border: 1px solid var(--accent);
+  background: #0B0B0F;
+  box-shadow: 0 34px 80px -16px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+  transform: translate3d(-400px, -400px, 0) scale(0.86) rotate(-3deg);
+  transition: opacity 0.28s ease;
+  will-change: transform, opacity;
+}
+
+.hover-preview.is-visible {
+  opacity: 1;
+}
+
+.hover-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hover-preview__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 14px;
+  background: linear-gradient(transparent, rgba(6, 6, 8, 0.92));
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #DDA85B;
+}
+
+/* 7. Precision Cinema Reticle */
 .reticle {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 2500;
+  z-index: 2600;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(-100px, -100px, 0);
-  transition: opacity 0.25s ease;
-  mix-blend-mode: difference;
+  transition: opacity 0.22s ease;
 }
 
 .reticle.is-active {
@@ -302,11 +379,11 @@
 }
 
 .reticle__ring {
-  width: 34px;
-  height: 34px;
-  margin-left: -17px;
-  margin-top: -17px;
-  border: 1px solid #F2F1EE;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
+  border: 1px solid rgba(221, 168, 91, 0.85);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -323,8 +400,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #F2F1EE;
-  transition: opacity 0.2s ease, transform 0.25s ease;
+  background: #DDA85B;
 }
 
 .reticle__label {
@@ -333,24 +409,23 @@
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: #111113;
+  color: #0B0A08;
   opacity: 0;
   transform: scale(0.8);
   transition: opacity 0.2s ease, transform 0.25s var(--ease-expo);
 }
 
 .reticle.is-labeled .reticle__ring {
-  width: 72px;
-  height: 30px;
-  margin-left: -36px;
-  margin-top: -15px;
+  width: 74px;
+  height: 26px;
+  margin-left: 14px;
+  margin-top: 14px;
   border-radius: 2px;
-  background: #F2F1EE;
+  background: #DDA85B;
 }
 
 .reticle.is-labeled .reticle__cross {
   opacity: 0;
-  transform: scale(0);
 }
 
 .reticle.is-labeled .reticle__label {
@@ -358,22 +433,19 @@
   transform: scale(1);
 }
 
-/* 6. Reduced Motion (System Preference OR User Toggle) */
+/* Reduced Motion */
 [data-motion="reduced"] .cinema-slate,
-[data-motion="reduced"] .reticle {
+[data-motion="reduced"] .reticle,
+[data-motion="reduced"] .hover-preview {
   display: none !important;
 }
 
 [data-motion="reduced"] .reveal,
-[data-motion="reduced"] .shutter-reveal {
+[data-motion="reduced"] .shutter-reveal,
+[data-motion="reduced"] .scrub-word {
   opacity: 1 !important;
   transform: none !important;
   clip-path: none !important;
-  transition: none !important;
-}
-
-[data-motion="reduced"] .kinetic-line__inner {
-  transform: none !important;
   transition: none !important;
 }
 
@@ -381,33 +453,17 @@
   transform: none !important;
 }
 
-[data-motion="reduced"] .film-media::before {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .cinema-slate,
-  .reticle {
-    display: none !important;
-  }
-  .reveal,
-  .shutter-reveal,
-  .kinetic-line__inner {
+  html { scroll-behavior: auto; }
+  .cinema-slate, .reticle, .hover-preview { display: none !important; }
+  .reveal, .shutter-reveal, .scrub-word {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
     transition: none !important;
   }
-  .header-scene__dot {
-    animation: none;
-  }
 }
 
 @media (hover: none), (pointer: coarse) {
-  .reticle {
-    display: none !important;
-  }
+  .reticle, .hover-preview { display: none !important; }
 }
