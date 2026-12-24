@@ -54,6 +54,7 @@
 
 :root,
 [data-theme="dark"] {
+  color-scheme: dark;
   /* Cinema Noir Studio (Default) */
   --bg: #070709;
   --bg-2: rgba(12, 12, 16, 0.76);
@@ -70,7 +71,7 @@
   /* Warm Tungsten Cinema Practical Accent */
   --accent: #DDA85B;
   --accent-soft: rgba(221, 168, 91, 0.16);
-  --accent-strong: #F0C47F;
+  --accent-strong: #F7D494;
   --accent-ink: #0B0A08;
 
   /* 35mm Optical Tally Lamp */
@@ -104,6 +105,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   /* Archival Silver-Gelatin Gallery (Optional Toggle) */
   --bg: #EFEDE7;
   --bg-2: rgba(232, 229, 221, 0.82);
