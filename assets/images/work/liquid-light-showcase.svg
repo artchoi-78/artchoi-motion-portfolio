@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="575" viewBox="0 0 920 575">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6F3EC"/>
+      <stop offset="55%" stop-color="#ECE6DA"/>
+      <stop offset="100%" stop-color="#E1D8C8"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="38%" cy="32%" r="62%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="45%" stop-color="#E4CBA8"/>
+      <stop offset="82%" stop-color="#B36A34"/>
+      <stop offset="100%" stop-color="#5E351A"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#F2FAF6"/>
+      <stop offset="50%" stop-color="#79B1A1"/>
+      <stop offset="100%" stop-color="#225348"/>
+    </radialGradient>
+    <radialGradient id="orb3" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#8A7665"/>
+      <stop offset="45%" stop-color="#231E1D"/>
+      <stop offset="100%" stop-color="#0A090B"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#131211" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#131211" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="920" height="575" fill="url(#bg)"/>
+  <rect x="0" y="0" width="920" height="52" fill="#FAF8F3" fill-opacity="0.88"/>
+  <line x1="0" y1="52" x2="920" y2="52" stroke="#131211" stroke-opacity="0.14"/>
+  <text x="42" y="33" fill="#131211" font-family="Georgia,serif" font-size="16" font-weight="700" letter-spacing="3">SORA ATELIER</text>
+  <text x="680" y="32" fill="#B36A34" font-family="monospace" font-size="11" letter-spacing="2">TEMPLATE NO. 26 · LIVE</text>
+
+  <!-- Sculptural 3D Liquid Metaball Composition -->
+  <ellipse cx="635" cy="435" rx="195" ry="30" fill="url(#shadow)"/>
+  <circle cx="575" cy="245" r="92" fill="url(#orb2)" opacity="0.92"/>
+  <circle cx="718" cy="310" r="74" fill="url(#orb3)" opacity="0.92"/>
+  <circle cx="645" cy="275" r="118" fill="url(#orb1)"/>
+  <circle cx="606" cy="222" r="24" fill="#FFFFFF" fill-opacity="0.48"/>
+
+  <!-- Left Editorial Typography -->
+  <line x1="44" y1="146" x2="72" y2="146" stroke="#B36A34" stroke-width="1.5"/>
+  <text x="84" y="150" fill="#B36A34" font-family="monospace" font-size="11" letter-spacing="2.5">WEBGL2 RAYMARCHED SCULPTURE</text>
+  <text x="42" y="232" fill="#131211" font-family="Georgia,serif" font-size="64">Light Shaped</text>
+  <text x="42" y="302" fill="#B36A34" font-family="Georgia,serif" font-style="italic" font-size="64">by Motion.</text>
+  <text x="44" y="352" fill="#524E48" font-family="sans-serif" font-size="15">백자 · 고려청자 · 흑요석 · 액체 크롬 4종 실시간 재질 전환</text>
+
+  <!-- Bottom Material Console Strip -->
+  <rect x="0" y="512" width="920" height="63" fill="#FAF8F3" fill-opacity="0.9"/>
+  <line x1="0" y1="512" x2="920" y2="512" stroke="#131211" stroke-opacity="0.14"/>
+  <rect x="42" y="529" width="106" height="28" fill="#131211"/>
+  <text x="58" y="547" fill="#FAF8F3" font-family="monospace" font-size="10" letter-spacing="1.5">PORCELAIN</text>
+  <rect x="158" y="529" width="94" height="28" fill="none" stroke="#131211" stroke-opacity="0.35"/>
+  <text x="174" y="547" fill="#2E6F62" font-family="monospace" font-size="10" letter-spacing="1.5">CELADON</text>
+  <rect x="262" y="529" width="98" height="28" fill="none" stroke="#131211" stroke-opacity="0.35"/>
+  <text x="278" y="547" fill="#131211" font-family="monospace" font-size="10" letter-spacing="1.5">OBSIDIAN</text>
+  <rect x="370" y="529" width="94" height="28" fill="none" stroke="#131211" stroke-opacity="0.35"/>
+  <text x="386" y="547" fill="#131211" font-family="monospace" font-size="10" letter-spacing="1.5">MERCURY</text>
+  <text x="650" y="547" fill="#7A756D" font-family="monospace" font-size="10" letter-spacing="1.4">0 LIBRARIES · 60 FPS LIVE</text>
+</svg>

@@ -230,6 +230,23 @@
         '「도깨비가 되겠다」의 낙산장터 세트장을 3D로 세워 두고, 카메라 프리셋과 16:9 프레이밍, 조명·배경·보행 모드를 바꿔가며 씬의 구도를 미리 확인하는 프리비즈 뷰어입니다.',
       url: null,
       note: PICKLE_NOTE
+    },
+    {
+      id: 'liquid-light-showcase',
+      num: '16',
+      kind: 'app',
+      title: 'LIQUID LIGHT — 3D 리퀴드 조각 홈페이지',
+      desc: 'WebGL2 3D 리퀴드 메타볼 조각(백자·고려청자·흑요석·크롬 4종 재질)과 4종 라이브 모션 전시, 인터랙티브 벡터 랩이 포함된 신규 풀 홈페이지 템플릿 No. 26.',
+      cat: 'ai',
+      access: 'public',
+      year: '2026',
+      badge: 'NEW LIVE DEMO · TEMPLATE NO. 26',
+      img: 'assets/images/work/liquid-light-showcase.svg',
+      tags: ['WEBGL2 RAYMARCH', '4 MATERIALS', 'LIVE MOTION LAB', 'ZERO LIBS'],
+      detail:
+        'ARTCHOI—AI 모션그래픽 홈페이지 스튜디오에 새롭게 추가된 26번째 오리지널 에디션입니다. 외부 라이브러리 0개의 순수 WebGL2 3D 유체 조각 셰이더, 백자·고려청자·흑요석·액체 크롬 실시간 재질 전환, 4종 제너레이티브 60fps 모션 전시관, 900개 자기장 벡터 랩, 라이브 브랜드 문구 테스트 기능을 지금 바로 직접 체험할 수 있습니다.',
+      url: 'showcase/liquid-light/index.html',
+      note: null
     }
   ];
 

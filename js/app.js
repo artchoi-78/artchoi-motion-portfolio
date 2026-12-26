@@ -829,7 +829,7 @@
 
     clearNode(factsEl);
     [
-      ['번호', item.num + ' / 15'],
+      ['번호', item.num + ' / ' + String(DATA.WORKS.length).padStart(2, '0')],
       ['분류', DATA.CATEGORY_LABELS[item.cat] || item.cat],
       ['제작 연도', item.year],
       ['공개 상태', accessLabel(item.access)]
@@ -855,13 +855,14 @@
 
     clearNode(actionsEl);
     if (item.url) {
+      var isInternalDemo = item.url.indexOf('http') !== 0;
       actionsEl.appendChild(
         el('a', {
           className: 'btn btn--accent',
           href: item.url,
-          target: '_blank',
-          rel: 'noopener noreferrer',
-          text: '공개 사이트 열기 ↗'
+          target: isInternalDemo ? null : '_blank',
+          rel: isInternalDemo ? null : 'noopener noreferrer',
+          text: isInternalDemo ? '라이브 모션 데모 체험하기 →' : '공개 사이트 열기 ↗'
         })
       );
     }

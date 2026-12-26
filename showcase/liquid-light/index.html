@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko" data-material="porcelain">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  <title>LIQUID LIGHT · Template No. 26 — SORA ATELIER | ARTCHOI—AI Motion Studio</title>
+  <meta name="description" content="ARTCHOI-AI 모션그래픽 홈페이지 스튜디오 신규 오리지널 템플릿 No.26 — WebGL2 3D 리퀴드 조각, 4종 제너레이티브 모션 전시, 인터랙티브 벡터 랩.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <div class="scroll-bar" aria-hidden="true">
+    <div id="scrollBarFill" class="scroll-bar__fill"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="ll-header">
+    <div class="wrap ll-header__inner">
+      <a class="ll-brand" href="#top">
+        <span id="liveBrandName" class="ll-brand__main">SORA ATELIER</span>
+        <span class="ll-brand__sub">TEMPLATE NO. 26 · LIQUID LIGHT</span>
+      </a>
+
+      <nav class="ll-nav" aria-label="주요 메뉴">
+        <a href="#manifesto">철학</a>
+        <a href="#exhibition">모션 전시</a>
+        <a href="#lab">인터랙티브 랩</a>
+        <a href="#process">제작 구조</a>
+        <a href="#finale">문의</a>
+      </nav>
+
+      <div class="ll-header__actions">
+        <button id="toggleBrandEditor" type="button" class="ll-btn ll-btn--ghost ll-btn--sm" aria-expanded="false" aria-controls="brandDrawer">
+          브랜드 문구 테스트
+        </button>
+        <a class="ll-btn ll-btn--primary ll-btn--sm" href="../../#work">
+          ← ARTCHOI 홈
+        </a>
+      </div>
+    </div>
+
+    <!-- Live Brand Customizer Drawer -->
+    <div id="brandDrawer" class="brand-drawer">
+      <div class="wrap brand-drawer__inner">
+        <div class="brand-field">
+          <label for="inBrand">BRAND NAME</label>
+          <input id="inBrand" type="text" value="SORA ATELIER" maxlength="28">
+        </div>
+        <div class="brand-field">
+          <label for="inLine1">HERO HEADLINE 1</label>
+          <input id="inLine1" type="text" value="Light Shaped" maxlength="24">
+        </div>
+        <div class="brand-field">
+          <label for="inLine2">HERO HEADLINE 2 (ITALIC)</label>
+          <input id="inLine2" type="text" value="by Motion." maxlength="24">
+        </div>
+        <button id="resetBrandBtn" type="button" class="ll-btn ll-btn--ghost ll-btn--sm">초기화</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01. HERO: INTERACTIVE WEBGL2 3D LIQUID SCULPTURE -->
+    <section class="ll-hero" aria-label="리퀴드 라이트 3D 조각 히어로">
+      <canvas id="sculptureCanvas" class="ll-hero__canvas" aria-hidden="true"></canvas>
+
+      <div class="wrap ll-hero__top">
+        <span id="matReadout">MATERIAL 01 · PORCELAIN &amp; GOLD</span>
+        <span>WEBGL2 RAYMARCHED SCULPTURE · ZERO LIBRARIES</span>
+      </div>
+
+      <div class="wrap ll-hero__center">
+        <div class="ll-hero__copy">
+          <p class="ll-eyebrow">ARTCHOI MOTION STUDIO · ORIGINAL EDITION 26</p>
+          <h1 class="ll-h1">
+            <span id="liveH1Top">Light Shaped</span>
+            <em id="liveH1Em">by Motion.</em>
+          </h1>
+        </div>
+
+        <aside class="ll-hero__aside">
+          <p class="ll-hero__sub">
+            빛과 물성이 마우스의 움직임에 따라 실시간으로 조각되는 차세대 모션그래픽 홈페이지.
+            배경을 클릭하면 3D 조각 표면에 물리 파동이 퍼지며, 하단에서 백자·고려청자·흑요석·리퀴드 크롬 4가지 재질을 즉시 전환할 수 있습니다.
+          </p>
+          <div class="ll-hero__cta">
+            <a class="ll-btn ll-btn--primary" href="#exhibition">라이브 전시 보기 →</a>
+            <a class="ll-btn ll-btn--ghost" href="#lab">모션 랩 체험</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Real-Time Sculpture Material Switcher -->
+      <div class="ll-console" aria-label="3D 조각 재질 선택">
+        <div class="wrap ll-console__inner">
+          <div class="ll-mat-group" role="group" aria-label="재질 프리셋">
+            <span class="ll-console__label">MATERIAL</span>
+            <button type="button" class="mat-pill is-active" data-mat="porcelain" aria-pressed="true">
+              <span class="mat-pill__swatch mat-pill__swatch--porcelain" aria-hidden="true"></span>
+              PORCELAIN
+            </button>
+            <button type="button" class="mat-pill" data-mat="celadon" aria-pressed="false">
+              <span class="mat-pill__swatch mat-pill__swatch--celadon" aria-hidden="true"></span>
+              CELADON
+            </button>
+            <button type="button" class="mat-pill" data-mat="obsidian" aria-pressed="false">
+              <span class="mat-pill__swatch mat-pill__swatch--obsidian" aria-hidden="true"></span>
+              OBSIDIAN
+            </button>
+            <button type="button" class="mat-pill" data-mat="mercury" aria-pressed="false">
+              <span class="mat-pill__swatch mat-pill__swatch--mercury" aria-hidden="true"></span>
+              MERCURY
+            </button>
+          </div>
+          <span class="ll-console__hint">MOVE POINTER TO SCULPT · CLICK STAGE FOR RIPPLE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. DUAL-AXIS SCROLL KINETIC BAND & MANIFESTO -->
+    <div class="kinetic-band" aria-hidden="true">
+      <div id="kineticRowA" class="kinetic-row">
+        SCULPTURAL MOTION · PORCELAIN · CELADON · OBSIDIAN · MERCURY · SCULPTURAL MOTION ·
+      </div>
+      <div id="kineticRowB" class="kinetic-row kinetic-row--outline">
+        LIGHT SHAPED BY MOTION · REALTIME WEBGL2 · ZERO DEPENDENCIES · LIGHT SHAPED BY MOTION ·
+      </div>
+    </div>
+
+    <section id="manifesto" class="ll-section">
+      <div class="wrap manifesto-grid">
+        <div class="reveal">
+          <p class="ll-eyebrow">02 · DESIGN PHILOSOPHY</p>
+          <h2 class="ll-h2">정지된 페이지가 아니라,<br>만져지는 공간으로.</h2>
+        </div>
+        <p class="manifesto-copy reveal">
+          전시 공간·건축·브랜드 아틀리에·럭셔리 오브제를 위한 새로운 웹 언어입니다.
+          무거운 영상 파일 대신 <strong>순수 수학 셰이더와 실시간 물리 캔버스</strong>로
+          초기 로딩은 가볍게, 화면의 깊이와 손맛은 미술관 조각처럼 선명하게 설계했습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03. CURATED GENERATIVE MOTION EXHIBITION -->
+    <section id="exhibition" class="ll-section ll-section--alt">
+      <div class="wrap exhibit-layout">
+        <div class="exhibit-sticky reveal">
+          <p class="ll-eyebrow">03 · LIVE MOTION EXHIBITION</p>
+          <h2 class="ll-h2">네 개의 살아 있는<br>모션 인스톨레이션.</h2>
+          <p class="ll-hero__sub">
+            모든 카드가 정적 이미지가 아닌 60fps 실시간 인터랙티브 캔버스로 작동합니다. 각 작품 위에 마우스를 올려 움직임을 직접 조율해 보세요.
+          </p>
+
+          <ul class="exhibit-index" aria-label="전시 목록">
+            <li>
+              <button type="button" class="exhibit-index__btn is-active" data-exhibit-jump="cardEx01">
+                <span class="exhibit-index__num">01</span>
+                <span class="exhibit-index__title">Harmonic Pendulum</span>
+                <span class="exhibit-index__tag">PHYSICS</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exhibit-index__btn" data-exhibit-jump="cardEx02">
+                <span class="exhibit-index__num">02</span>
+                <span class="exhibit-index__title">Topographic Light</span>
+                <span class="exhibit-index__tag">CONTOUR</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exhibit-index__btn" data-exhibit-jump="cardEx03">
+                <span class="exhibit-index__num">03</span>
+                <span class="exhibit-index__title">Kinetic Silk Mesh</span>
+                <span class="exhibit-index__tag">FLUID</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="exhibit-index__btn" data-exhibit-jump="cardEx04">
+                <span class="exhibit-index__num">04</span>
+                <span class="exhibit-index__title">Architectural Ribs</span>
+                <span class="exhibit-index__tag">3D SPACE</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="exhibit-stack">
+          <article id="cardEx01" class="exhibit-card reveal" data-exhibit-card>
+            <div class="exhibit-card__stage">
+              <canvas id="exhibit01" class="exhibit-card__canvas" aria-label="하모닉 진자 파동 모션 작품"></canvas>
+              <span class="exhibit-card__badge">EXHIBIT 01 · HARMONIC PENDULUM</span>
+            </div>
+            <div class="exhibit-card__body">
+              <div>
+                <h3 class="exhibit-card__title">조화 진자 파동 (Harmonic Pendulum)</h3>
+                <p class="exhibit-card__desc">22개의 진자가 서로 다른 주기로 진동하며 질서와 파동이 교차하는 시간의 리듬을 시각화합니다.</p>
+              </div>
+              <span class="exhibit-card__meta">INTERACTIVE · 60 FPS</span>
+            </div>
+          </article>
+
+          <article id="cardEx02" class="exhibit-card reveal" data-exhibit-card>
+            <div class="exhibit-card__stage">
+              <canvas id="exhibit02" class="exhibit-card__canvas" aria-label="광학 등고선 모션 작품"></canvas>
+              <span class="exhibit-card__badge">EXHIBIT 02 · TOPOGRAPHIC LIGHT</span>
+            </div>
+            <div class="exhibit-card__body">
+              <div>
+                <h3 class="exhibit-card__title">광학 등고선 지형 (Topographic Light)</h3>
+                <p class="exhibit-card__desc">고려청자 옥빛 스펙트럼의 등고선 링이 포인터 중심을 따라 유기적으로 호흡하며 공간감을 만듭니다.</p>
+              </div>
+              <span class="exhibit-card__meta">CONTOUR SHADER · LIVE</span>
+            </div>
+          </article>
+
+          <article id="cardEx03" class="exhibit-card reveal" data-exhibit-card>
+            <div class="exhibit-card__stage">
+              <canvas id="exhibit03" class="exhibit-card__canvas" aria-label="키네틱 실크 리본 모션 작품"></canvas>
+              <span class="exhibit-card__badge">EXHIBIT 03 · KINETIC SILK MESH</span>
+            </div>
+            <div class="exhibit-card__body">
+              <div>
+                <h3 class="exhibit-card__title">유체 실크 리본 (Kinetic Silk Mesh)</h3>
+                <p class="exhibit-card__desc">26겹의 반투명 광선 리본이 바람에 흐르는 비단처럼 부드럽게 겹치며 포인터 높이에 반응합니다.</p>
+              </div>
+              <span class="exhibit-card__meta">WAVE SIMULATION · LIVE</span>
+            </div>
+          </article>
+
+          <article id="cardEx04" class="exhibit-card reveal" data-exhibit-card>
+            <div class="exhibit-card__stage">
+              <canvas id="exhibit04" class="exhibit-card__canvas" aria-label="3D 건축 리브 아치 모션 작품"></canvas>
+              <span class="exhibit-card__badge">EXHIBIT 04 · ARCHITECTURAL RIBS</span>
+            </div>
+            <div class="exhibit-card__body">
+              <div>
+                <h3 class="exhibit-card__title">건축 아치 파빌리온 (Architectural Ribs)</h3>
+                <p class="exhibit-card__desc">원근감 있게 전진하는 16개의 3D 아치 리브가 전시장 복도를 통과하는 듯한 공간 몰입감을 제공합니다.</p>
+              </div>
+              <span class="exhibit-card__meta">3D PROJECTION · LIVE</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. INTERACTIVE MOTION VECTOR LAB -->
+    <section id="lab" class="ll-section">
+      <div class="wrap">
+        <div class="ll-sec-head reveal">
+          <p class="ll-eyebrow">04 · INTERACTIVE MOTION LAB</p>
+          <h2 class="ll-h2">손끝의 움직임이 만드는 자기장.</h2>
+        </div>
+
+        <div class="lab-shell reveal">
+          <div class="lab-bar">
+            <span>VECTOR FIELD PLAYGROUND · REAL-TIME MAGNETIC DEFLECTION</span>
+            <div class="lab-modes" role="group" aria-label="벡터 필드 물리 모드">
+              <button type="button" class="lab-btn is-active" data-lab-mode="flow" aria-pressed="true">FLOW</button>
+              <button type="button" class="lab-btn" data-lab-mode="vortex" aria-pressed="false">VORTEX</button>
+              <button type="button" class="lab-btn" data-lab-mode="wave" aria-pressed="false">WAVE</button>
+              <button type="button" class="lab-btn" data-lab-mode="radial" aria-pressed="false">RADIAL</button>
+            </div>
+          </div>
+          <div class="lab-stage">
+            <canvas id="motionLabCanvas" class="lab-canvas" aria-label="인터랙티브 벡터 필드 캔버스"></canvas>
+            <span class="lab-caption">POINTER MAGNETIC RADIUS 180PX · DRAG OR HOVER ACROSS FIELD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. EXPANDING SCULPTURAL PROCESS PANELS -->
+    <section id="process" class="ll-section ll-section--alt">
+      <div class="wrap">
+        <div class="ll-sec-head reveal">
+          <p class="ll-eyebrow">05 · SYSTEM ARCHITECTURE</p>
+          <h2 class="ll-h2">브랜드에 맞춰 확장되는 4단계 구조.</h2>
+        </div>
+
+        <div class="panels reveal">
+          <button type="button" class="panel-card is-active" aria-expanded="true">
+            <span class="panel-card__num">01</span>
+            <div>
+              <div class="panel-card__en">BRAND &amp; MATERIAL</div>
+              <h3 class="panel-card__title">재질과 톤 정의</h3>
+              <p class="panel-card__desc">백자·고려청자·흑요석·액체 크롬 등 업종과 브랜드 성격에 맞는 셰이더 물성과 타이포그래피 스케일을 즉시 매칭합니다.</p>
+            </div>
+          </button>
+
+          <button type="button" class="panel-card" aria-expanded="false">
+            <span class="panel-card__num">02</span>
+            <div>
+              <div class="panel-card__en">SHADER &amp; MOTION</div>
+              <h3 class="panel-card__title">외부 라이브러리 0개</h3>
+              <p class="panel-card__desc">Three.js나 GSAP 같은 무거운 번들 없이 순수 WebGL2·Canvas2D로 60fps 모션을 구현해 로딩 속도와 유지보수성을 극대화합니다.</p>
+            </div>
+          </button>
+
+          <button type="button" class="panel-card" aria-expanded="false">
+            <span class="panel-card__num">03</span>
+            <div>
+              <div class="panel-card__en">STRICT SECURITY</div>
+              <h3 class="panel-card__title">보안 헤더 100% 대응</h3>
+              <p class="panel-card__desc">인라인 스크립트와 위험한 DOM 주입을 완전히 배제해 Cloudflare Pages의 엄격한 CSP(`script-src 'self'`) 환경에서도 완벽하게 작동합니다.</p>
+            </div>
+          </button>
+
+          <button type="button" class="panel-card" aria-expanded="false">
+            <span class="panel-card__num">04</span>
+            <div>
+              <div class="panel-card__en">INSTANT DEPLOY</div>
+              <h3 class="panel-card__title">어디서나 바로 배포</h3>
+              <p class="panel-card__desc">상단 ‘브랜드 문구 테스트’처럼 카피와 컬러 토큰만 바꾸면 전시·건축·패션·테크 브랜드용 독립 홈페이지로 즉시 전환됩니다.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. FINALE -->
+    <section id="finale" class="ll-section">
+      <div class="wrap">
+        <div class="finale-box reveal">
+          <div>
+            <p class="ll-eyebrow">06 · READY FOR YOUR BRAND</p>
+            <h2 class="finale-box__title">이 모션 템플릿을<br>다음 프로젝트의 무대로.</h2>
+            <p class="finale-box__sub">
+              ARTCHOI—AI 모션그래픽 홈페이지 스튜디오의 26번째 오리지널 에디션입니다.
+              포트폴리오로 돌아가 다른 15개 작업물과 필모그래피도 함께 살펴보실 수 있습니다.
+            </p>
+          </div>
+          <div class="finale-actions">
+            <a class="ll-btn ll-btn--light" href="../../#contact">이 디자인으로 협업 문의 →</a>
+            <a class="ll-btn ll-btn--light-ghost" href="../../#work">← ARTCHOI 작업물 목록으로</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ll-footer">
+    <div class="wrap ll-footer__inner">
+      <span>© 2026 ARTCHOI—AI · TEMPLATE NO. 26 (LIQUID LIGHT)</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/sculpture-gl.js" defer></script>
+  <script src="js/exhibits.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
